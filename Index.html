@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yash Games - Play Online</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090d18;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#111a2b;padding:20px;
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:12px;
+}
+.logo{font-size:25px;font-weight:bold;color:#35e6a0}
+input{
+ padding:12px;border-radius:10px;
+ border:1px solid #35445e;background:#202b40;
+ color:white;width:220px;
+}
+.hero{text-align:center;padding:55px 15px}
+.hero h1{font-size:38px}
+.hero span{color:#35e6a0}
+.hero p{color:#aab4c8}
+button{
+ background:#35e6a0;color:#07120e;
+ border:0;padding:12px 22px;
+ border-radius:9px;font-weight:bold;cursor:pointer;
+}
+.games{
+ padding:20px;display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:20px;
+}
+.card{
+ background:#151f32;border-radius:15px;
+ overflow:hidden;text-align:center;
+ padding-bottom:20px;border:1px solid #263650;
+}
+.art{font-size:65px;padding:35px;background:#202d45}
+.card h3{margin:15px}
+.card p{color:#aab4c8}
+#playbox{
+ display:none;margin:20px;padding:25px;
+ background:#151f32;border-radius:15px;text-align:center;
+}
+#target{
+ display:none;margin:20px auto;padding:25px;
+ font-size:35px;border-radius:50%;
+}
+footer{text-align:center;padding:30px;color:#9ba8bd}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🎮 YASH GAMES</div>
+<input id="search" placeholder="Search games..." oninput="searchGames()">
+</header>
+
+<section class="hero">
+<h1>PLAY <span>YOUR</span> FAVOURITE GAMES</h1>
+<p>Discover fun games and play online!</p>
+<button onclick="document.getElementById('games').scrollIntoView()">Explore Games</button>
+</section>
+
+<h2 style="padding:0 20px">🔥 Popular Games</h2>
+
+<section class="games" id="games">
+
+<div class="card" data-name="tap challenge">
+<div class="art">🎯</div>
+<h3>Tap Challenge</h3>
+<p>Test your speed!</p>
+<button onclick="startGame()">Play Now</button>
+</div>
+
+<div class="card" data-name="car racing">
+<div class="art">🏎️</div>
+<h3>Car Racing</h3>
+<p>Racing games coming soon!</p>
+<button onclick="comingSoon()">Play Now</button>
+</div>
+
+<div class="card" data-name="puzzle">
+<div class="art">🧩</div>
+<h3>Puzzle Master</h3>
+<p>Challenge your brain!</p>
+<button onclick="comingSoon()">Play Now</button>
+</div>
+
+<div class="card" data-name="football">
+<div class="art">⚽</div>
+<h3>Football Fun</h3>
+<p>Sports games coming soon!</p>
+<button onclick="comingSoon()">Play Now</button>
+</div>
+
+</section>
+
+<div id="playbox">
+<h2>🎯 Tap Challenge</h2>
+<p>Click the target as many times as you can in 15 seconds!</p>
+<h3 id="score">Score: 0</h3>
+<h3 id="timer">Time: 15</h3>
+<button id="target" onclick="hit()">🎯</button>
+<button onclick="startGame()">Start Game</button>
+<p id="result"></p>
+</div>
+
+<footer>
+<p>© 2026 Yash Games | All Rights Reserved</p>
+</footer>
+
+<script>
+let score=0,time=15,interval;
+function startGame(){
+ document.getElementById("playbox").style.display="block";
+ score=0;time=15;
+ document.getElementById("score").innerText="Score: 0";
+ document.getElementById("timer").innerText="Time: 15";
+ document.getElementById("result").innerText="";
+ document.getElementById("target").style.display="inline-block";
+ clearInterval(interval);
+ interval=setInterval(()=>{
+ time--;
+ document.getElementById("timer").innerText="Time: "+time;
+ if(time<=0){
+ clearInterval(interval);
+ document.getElementById("target").style.display="none";
+ document.getElementById("result").innerText="Game Over! Your score: "+score;
+ }
+ },1000);
+}
+function hit(){
+ if(time>0){
+ score++;
+ document.getElementById("score").innerText="Score: "+score;
+ }
+}
+function searchGames(){
+ let q=document.getElementById("search").value.toLowerCase();
+ document.querySelectorAll(".card").forEach(card=>{
+ card.style.display=card.dataset.name.includes(q)?"block":"none";
+ });
+}
+function comingSoon(){
+ alert("This game is coming soon!");
+}
+</script>
+
+</body>
+</html>
